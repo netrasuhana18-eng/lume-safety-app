@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumé - Safety Circle</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #fffafb;
+            color: #333;
+        }
+
+        .container {
+            max-width: 420px;
+            margin: auto;
+        }
+
+        .back {
+            border: none;
+            background: none;
+            color: #bd7894;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        h1 {
+            color: #bd7894;
+            margin-top: 35px;
+        }
+
+        .subtitle {
+            color: #888;
+            line-height: 1.5;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 18px;
+            margin-top: 22px;
+            box-shadow: 0 3px 15px #f2e6eb;
+        }
+
+        .member {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 15px 0;
+            border-bottom: 1px solid #f5eaf0;
+        }
+
+        .member:last-child {
+            border-bottom: none;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #f8e5ed;
+            color: #bd7894;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .member-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .member-info h3 {
+            margin: 0 0 5px;
+            font-size: 15px;
+        }
+
+        .member-info p {
+            margin: 0;
+            color: #999;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .call-button {
+            display: inline-block;
+            background: #f8e5ed;
+            color: #a85f7e;
+            text-decoration: none;
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .empty {
+            text-align: center;
+            color: #999;
+            padding: 25px 5px;
+            line-height: 1.5;
+        }
+
+        .primary {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background: #d995b1;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .note {
+            color: #999;
+            font-size: 12px;
+            line-height: 1.5;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <button class="back" onclick="history.back()">← Back</button>
+
+        <h1>My Safety Circle ♡</h1>
+
+        <p class="subtitle">
+            Your trusted people, all in one place.
+            These are the people you choose to keep close.
+        </p>
+
+        <div class="card">
+
+            <h3>People I Trust</h3>
+
+            <div id="members">
+                <div class="empty">Loading your Safety Circle...</div>
+            </div>
+
+            <button class="primary" onclick="location.href='contacts.html'">
+                Manage Trusted Contacts
+            </button>
+
+        </div>
+
+        <p class="note">
+            Your Safety Circle displays contacts saved in this browser.
+            You can call a contact using the call button.
+            Contacts are not automatically notified during emergencies.
+        </p>
+
+    </div>
+
+    <script>
+
+        function loadSafetyCircle() {
+
+            const membersBox = document.getElementById("members");
+
+            let contacts = [];
+
+            try {
+                contacts = JSON.parse(
+                    localStorage.getItem("lumeContacts") || "[]"
+                );
+            } catch (error) {
+                membersBox.textContent =
+                    "Unable to read your saved contacts.";
+                return;
+            }
+
+            if (!Array.isArray(contacts) || contacts.length === 0) {
+
+                membersBox.innerHTML =
+                    '<div class="empty">Your Safety Circle is empty.<br>Add trusted people to get started ♡</div>';
+
+                return;
+            }
+
+            membersBox.innerHTML = "";
+
+            contacts.forEach(function (contact) {
+
+                const member = document.createElement("div");
+                member.className = "member";
+
+                const avatar = document.createElement("div");
+                avatar.className = "avatar";
+                avatar.textContent = "♡";
+
+                const info = document.createElement("div");
+                info.className = "member-info";
+
+                const name = document.createElement("h3");
+                name.textContent = contact.name || "Unnamed Contact";
+
+                const phone = document.createElement("p");
+                phone.textContent = contact.phone || "No phone number";
+
+                info.appendChild(name);
+                info.appendChild(phone);
+
+                member.appendChild(avatar);
+                member.appendChild(info);
+
+                if (contact.phone) {
+
+                    const call = document.createElement("a");
+                    call.className = "call-button";
+                    call.textContent = "Call";
+                    call.href = "tel:" + contact.phone;
+
+                    member.appendChild(call);
+                }
+
+                membersBox.appendChild(member);
+
+            });
+
+        }
+
+        loadSafetyCircle();
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Lumé</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #fffafb;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px
+        }
+
+        .container {
+            max-width: 420px;
+            width: 100%;
+            text-align: center
+        }
+
+        .moon {
+            font-size: 85px;
+            color: #bd7894;
+            margin-bottom: 15px
+        }
+
+        h1 {
+            font-size: 38px;
+            color: #bd7894;
+            margin: 10px
+        }
+
+        .subtitle {
+            color: #888;
+            line-height: 1.7;
+            font-size: 15px
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 20px;
+            margin-top: 30px;
+            box-shadow: 0 3px 15px #f2e6eb;
+            text-align: left
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 0;
+            border-bottom: 1px solid #f5eaf0
+        }
+
+        .item:last-child {
+            border: 0
+        }
+
+        .icon {
+            font-size: 25px;
+            color: #bd7894
+        }
+
+        .item p {
+            font-size: 13px;
+            color: #888;
+            margin: 5px 0 0
+        }
+
+        .primary {
+            width: 100%;
+            padding: 16px;
+            margin-top: 25px;
+            background: #d995b1;
+            color: white;
+            border: 0;
+            border-radius: 13px;
+            font-size: 16px;
+            cursor: pointer
+        }
+
+        .note {
+            font-size: 11px;
+            color: #aaa;
+            line-height: 1.5;
+            margin-top: 18px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="moon">☾</div>
+        <h1>Lumé</h1>
+        <p class="subtitle">A little peace of mind, wherever you go.<br>Your safety tools, all in one place.</p>
+
+        <div class="card">
+
+            <div class="item">
+                <div class="icon">♡</div>
+                <div>
+                    <strong>Trusted Contacts</strong>
+                    <p>Keep your important people close.</p>
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="icon">🆘</div>
+                <div>
+                    <strong>Emergency Assistance</strong>
+                    <p>Access your emergency tools quickly.</p>
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="icon">📍</div>
+                <div>
+                    <strong>Location Sharing</strong>
+                    <p>Choose when to share your location.</p>
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="icon">◷</div>
+                <div>
+                    <strong>Safety Timer</strong>
+                    <p>Set a reminder for your journey.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="primary" onclick="location.href='index.html'">
+            Get Started ♡
+        </button>
+
+        <p class="note">
+            Lumé is currently a prototype. Its features do not replace
+            emergency services or guarantee emergency assistance.
+        </p>
+
+    </div>
+</body>
+
+</html>

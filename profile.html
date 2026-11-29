@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumé - My Profile</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #fffafb;
+            color: #333
+        }
+
+        .container {
+            max-width: 420px;
+            margin: auto
+        }
+
+        .back {
+            border: 0;
+            background: none;
+            color: #bd7894;
+            font-size: 16px
+        }
+
+        h1 {
+            color: #bd7894;
+            margin-top: 35px
+        }
+
+        .subtitle {
+            color: #888;
+            line-height: 1.5
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 18px;
+            margin-top: 20px;
+            box-shadow: 0 3px 15px #f2e6eb
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin: 15px 0 7px;
+            color: #666
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #efdce5;
+            border-radius: 10px;
+            background: #fffafb;
+            font-size: 14px;
+            outline: none
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 75px
+        }
+
+        .primary {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background: #d995b1;
+            color: white;
+            border: 0;
+            border-radius: 12px;
+            font-size: 15px
+        }
+
+        .message {
+            text-align: center;
+            color: #a85f7e;
+            font-size: 13px;
+            margin-top: 12px
+        }
+
+        .note {
+            font-size: 12px;
+            color: #999;
+            line-height: 1.6;
+            margin-top: 20px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <button class="back" onclick="history.back()">← Back</button>
+        <h1>My Profile ♡</h1>
+        <p class="subtitle">Keep your important information in one place.</p>
+
+        <div class="card">
+            <form id="profileForm">
+                <label>Full Name</label>
+                <input id="name" type="text" placeholder="Enter your name">
+
+                <label>Phone Number</label>
+                <input id="phone" type="tel" placeholder="Enter your phone number">
+
+                <label>Email Address</label>
+                <input id="email" type="email" placeholder="Enter your email">
+
+                <label>Blood Group</label>
+                <select id="blood">
+                    <option value="">Select blood group</option>
+                    <option>A+</option>
+                    <option>A-</option>
+                    <option>B+</option>
+                    <option>B-</option>
+                    <option>AB+</option>
+                    <option>AB-</option>
+                    <option>O+</option>
+                    <option>O-</option>
+                    <option>Unknown</option>
+                </select>
+
+                <label>Address</label>
+                <textarea id="address" placeholder="Enter your address"></textarea>
+
+                <label>Medical Information (Optional)</label>
+                <textarea id="medical" placeholder="Allergies or other important information"></textarea>
+
+                <button class="primary" type="submit">Save Profile</button>
+                <div class="message" id="message"></div>
+            </form>
+        </div>
+
+        <p class="note">Your profile is stored locally in this browser. Medical information is optional. This prototype
+            does not transmit your information to emergency services.</p>
+    </div>
+
+    <script>
+        const fields = ["name", "phone", "email", "blood", "address", "medical"];
+
+        function loadProfile() {
+            let data = {};
+            try { data = JSON.parse(localStorage.getItem("lumeProfile") || "{}") } catch (e) { }
+            fields.forEach(id => {
+                document.getElementById(id).value = data[id] || "";
+            });
+        }
+
+        document.getElementById("profileForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const data = {};
+            fields.forEach(id => data[id] = document.getElementById(id).value.trim());
+            localStorage.setItem("lumeProfile", JSON.stringify(data));
+            document.getElementById("message").textContent = "Profile saved successfully ♡";
+        });
+
+        loadProfile();
+    </script>
+</body>
+
+</html>

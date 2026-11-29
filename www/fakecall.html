@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumé - Fake Call</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #fffafb;
+            color: #333;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 420px;
+            margin: auto;
+        }
+
+        .back {
+            border: none;
+            background: none;
+            color: #bd7894;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        h1 {
+            color: #bd7894;
+            margin-top: 35px;
+        }
+
+        .subtitle {
+            color: #888;
+            line-height: 1.5;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 18px;
+            margin-top: 25px;
+            box-shadow: 0 3px 15px #f2e6eb;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ead5df;
+            border-radius: 10px;
+            font-size: 15px;
+            background: white;
+        }
+
+        button.primary {
+            width: 100%;
+            padding: 15px;
+            margin-top: 22px;
+            background: #d995b1;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #callScreen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #fff5f8;
+            text-align: center;
+            padding: 80px 25px;
+        }
+
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: #f0d5e1;
+            margin: 35px auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+        }
+
+        .call-name {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .call-status {
+            color: #888;
+            margin-top: 10px;
+        }
+
+        .call-actions {
+            display: flex;
+            justify-content: center;
+            gap: 55px;
+            margin-top: 100px;
+        }
+
+        .call-actions button {
+            width: 65px;
+            height: 65px;
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        .accept {
+            background: #55ae78;
+        }
+
+        .decline {
+            background: #df6575;
+        }
+
+        #callMessage {
+            margin-top: 30px;
+            color: #bd7894;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <button class="back" onclick="location.href='index.html'">
+            ← Back
+        </button>
+
+        <h1>Fake Call</h1>
+        <p class="subtitle">
+            Schedule a simulated incoming call when you need a reason
+            to step away from an uncomfortable situation.
+        </p>
+
+        <div class="card">
+            <label for="caller">Caller name</label>
+            <input type="text" id="caller" placeholder="e.g. Mom">
+
+            <label for="delay">When should the call arrive?</label>
+            <select id="delay">
+                <option value="5">In 5 seconds (test)</option>
+                <option value="30">In 30 seconds</option>
+                <option value="60">In 1 minute</option>
+                <option value="180">In 3 minutes</option>
+                <option value="300">In 5 minutes</option>
+            </select>
+
+            <button class="primary" onclick="scheduleCall()">
+                Schedule Fake Call
+            </button>
+
+            <p id="message" style="color:#bd7894;"></p>
+        </div>
+    </div>
+
+    <div id="callScreen">
+        <div style="color:#bd7894;">Lumé</div>
+
+        <div class="avatar">♡</div>
+
+        <div class="call-name" id="displayName">Mom</div>
+        <div class="call-status">Incoming call...</div>
+
+        <div class="call-actions">
+            <button class="decline" onclick="endCall()">✕</button>
+            <button class="accept" onclick="acceptCall()">☎</button>
+        </div>
+
+        <p id="callMessage"></p>
+    </div>
+
+    <script>
+        let callTimer;
+
+        function scheduleCall() {
+            const caller = document.getElementById("caller").value.trim();
+            const delay = Number(document.getElementById("delay").value);
+
+            if (!caller) {
+                alert("Please enter a caller name.");
+                return;
+            }
+
+            clearTimeout(callTimer);
+
+            document.getElementById("message").textContent =
+                "Your simulated call is scheduled.";
+
+            callTimer = setTimeout(function () {
+                document.getElementById("displayName").textContent = caller;
+                document.getElementById("callScreen").style.display = "block";
+            }, delay * 1000);
+        }
+
+        function acceptCall() {
+            document.querySelector(".call-status").textContent = "Call connected";
+            document.getElementById("callMessage").textContent =
+                "This is a simulated call screen.";
+        }
+
+        function endCall() {
+            document.getElementById("callScreen").style.display = "none";
+            document.getElementById("message").textContent = "";
+            document.getElementById("callMessage").textContent = "";
+            document.querySelector(".call-status").textContent = "Incoming call...";
+        }
+    </script>
+
+</body>
+
+</html>

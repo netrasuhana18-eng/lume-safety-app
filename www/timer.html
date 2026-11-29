@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumé - Safety Timer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: white;
+            color: #393238;
+            padding: 25px 22px;
+            text-align: center;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #CE8DA5;
+            letter-spacing: 2px;
+        }
+
+        .back {
+            border: none;
+            background: #FFF3F7;
+            color: #B66F8A;
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        h1 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #968A91;
+            font-size: 14px;
+            margin-bottom: 35px;
+        }
+
+        .timer-circle {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 5px solid #F1DCE5;
+            background: #FFF7F9;
+            margin: 25px auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #countdown {
+            font-size: 43px;
+            color: #B66F8A;
+            font-weight: bold;
+        }
+
+        .timer-label {
+            font-size: 12px;
+            color: #A38F98;
+            margin-top: 8px;
+        }
+
+        label {
+            display: block;
+            margin: 30px 0 12px;
+            font-size: 14px;
+        }
+
+        select {
+            padding: 13px;
+            width: 80%;
+            border: 1px solid #EAD6DF;
+            border-radius: 10px;
+            background: white;
+            font-size: 15px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .start {
+            background: #D99DB3;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 15px;
+        }
+
+        .cancel {
+            background: #FFF0F4;
+            color: #B66F8A;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 12px;
+            font-size: 15px;
+        }
+
+        .checkin {
+            display: none;
+            margin: 25px auto;
+            width: 100%;
+            padding: 18px;
+            background: #F8E9EF;
+            border: none;
+            border-radius: 12px;
+            color: #A95072;
+            font-size: 16px;
+        }
+
+        #status {
+            color: #9A8991;
+            margin-top: 25px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Lumé ☾</div>
+        <button class="back" onclick="location.href='index.html'">
+            ← Home
+        </button>
+    </header>
+
+    <h1>Safety Timer</h1>
+
+    <p class="subtitle">
+        Let someone know when you reach safely.
+    </p>
+
+    <div class="timer-circle">
+        <div id="countdown">00:00</div>
+        <div class="timer-label">TIME REMAINING</div>
+    </div>
+
+    <label for="duration">Choose your timer duration</label>
+
+    <select id="duration">
+        <option value="5">5 Minutes</option>
+        <option value="10">10 Minutes</option>
+        <option value="15">15 Minutes</option>
+        <option value="30">30 Minutes</option>
+        <option value="60">60 Minutes</option>
+    </select>
+
+    <div class="buttons">
+        <button class="start" id="startBtn" onclick="startTimer()">
+            Start Timer
+        </button>
+
+        <button class="cancel" onclick="cancelTimer()">
+            Cancel
+        </button>
+    </div>
+
+    <button class="checkin" id="checkinBtn" onclick="checkIn()">
+        ✓ I've reached safely
+    </button>
+
+    <p id="status">Your safety journey starts here.</p>
+
+    <script>
+
+        let timerInterval = null;
+        let endTime = null;
+        let running = false;
+
+        function updateDisplay(seconds) {
+
+            let minutes = Math.floor(seconds / 60);
+            let remaining = seconds % 60;
+
+            document.getElementById("countdown").textContent =
+                String(minutes).padStart(2, "0") + ":" +
+                String(remaining).padStart(2, "0");
+        }
+
+        function startTimer() {
+
+            if (running) return;
+
+            let minutes = Number(
+                document.getElementById("duration").value
+            );
+
+            endTime = Date.now() + minutes * 60 * 1000;
+            running = true;
+
+            document.getElementById("duration").disabled = true;
+            document.getElementById("startBtn").disabled = true;
+            document.getElementById("checkinBtn").style.display = "block";
+
+            document.getElementById("status").textContent =
+                "Your safety timer is running.";
+
+            timerInterval = setInterval(function () {
+
+                let remaining = Math.max(
+                    0,
+                    Math.ceil((endTime - Date.now()) / 1000)
+                );
+
+                updateDisplay(remaining);
+
+                if (remaining <= 0) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    running = false;
+
+                    document.getElementById("status").textContent =
+                        "Timer expired! Please check your safety.";
+
+                    document.getElementById("checkinBtn").style.display =
+                        "none";
+
+                    document.getElementById("startBtn").disabled = false;
+                    document.getElementById("duration").disabled = false;
+
+                    alert("Your safety timer has expired. This is a demo: no emergency alert has been sent.");
+                }
+
+            }, 250);
+        }
+
+        function cancelTimer() {
+
+            clearInterval(timerInterval);
+            timerInterval = null;
+            running = false;
+            endTime = null;
+
+            updateDisplay(0);
+
+            document.getElementById("duration").disabled = false;
+            document.getElementById("startBtn").disabled = false;
+            document.getElementById("checkinBtn").style.display = "none";
+
+            document.getElementById("status").textContent =
+                "Timer cancelled.";
+
+        }
+
+        function checkIn() {
+
+            cancelTimer();
+
+            document.getElementById("status").textContent =
+                "You've checked in safely. Take care!";
+
+            alert("Glad you reached safely! ♡");
+
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fffafa">
+
+    <title>Lumé - Your Safety Space</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffafa;
+            color: #493c43;
+            padding-bottom: 35px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            background: white;
+            border-bottom: 1px solid #f5e5eb;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            color: #d87598;
+            font-size: 35px;
+        }
+
+        .brand h1 {
+            font-size: 25px;
+        }
+
+        .settings-icon {
+            font-size: 24px;
+            color: #bd7892;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 22px;
+        }
+
+        .welcome {
+            margin: 15px 0 25px;
+        }
+
+        .welcome h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #96858d;
+            font-size: 14px;
+        }
+
+        /* SOS SECTION */
+
+        .sos-section {
+            background: #fcecf2;
+            border-radius: 22px;
+            padding: 25px 20px;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .sos-section p {
+            color: #8d6575;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .sos-button {
+            width: 155px;
+            height: 155px;
+            border-radius: 50%;
+            border: 8px solid #f8d5e2;
+            background: #e99ab6;
+            color: white;
+            font-size: 27px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(190, 112, 145, 0.15);
+        }
+
+        .sos-button:active {
+            transform: scale(0.96);
+        }
+
+        .sos-note {
+            margin-top: 16px;
+            font-size: 12px;
+            color: #a17d8c;
+        }
+
+        /* FEATURE SECTIONS */
+
+        .section-title {
+            font-size: 19px;
+            margin: 25px 0 15px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 13px;
+        }
+
+        .feature {
+            display: block;
+            text-decoration: none;
+            color: #493c43;
+            background: white;
+            border: 1px solid #f3dce5;
+            border-radius: 17px;
+            padding: 18px 14px;
+            min-height: 120px;
+            transition: 0.2s;
+        }
+
+        .feature:active {
+            background: #fff0f5;
+            transform: scale(0.98);
+        }
+
+        .feature-icon {
+            font-size: 27px;
+            margin-bottom: 12px;
+            color: #d87598;
+        }
+
+        .feature h3 {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .feature p {
+            font-size: 12px;
+            color: #96858d;
+            line-height: 1.4;
+        }
+
+        /* BOTTOM NAVIGATION */
+
+        .bottom-links {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            padding: 18px 8px;
+            background: white;
+            border: 1px solid #f3dce5;
+            border-radius: 15px;
+        }
+
+        .bottom-links a {
+            color: #a76b83;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 11px;
+            color: #b49da7;
+            margin-top: 25px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 350px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="brand">
+            <div class="logo">☾</div>
+            <h1>Lumé</h1>
+        </div>
+
+        <a href="settings.html" class="settings-icon" aria-label="Settings">⚙</a>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- WELCOME -->
+
+        <section class="welcome">
+
+            <h2>Welcome to Lumé ♡</h2>
+
+            <p>Your safety. Your space. Your power.</p>
+
+        </section>
+
+
+        <!-- SOS BUTTON -->
+
+        <section class="sos-section">
+
+            <p>Need help? Access your emergency screen.</p>
+
+            <button class="sos-button" onclick="location.href='sos.html'">
+
+                SOS
+
+            </button>
+
+            <div class="sos-note">
+                Emergency assistance features are still under development.
+            </div>
+
+        </section>
+
+
+        <!-- SAFETY TOOLS -->
+
+        <h2 class="section-title">Your Safety Tools</h2>
+
+        <div class="feature-grid">
+
+
+            <a href="contacts.html" class="feature">
+
+                <div class="feature-icon">♡</div>
+
+                <h3>Trusted Contacts</h3>
+
+                <p>Manage your important contacts.</p>
+
+            </a>
+
+
+            <a href="safety-circle.html" class="feature">
+
+                <div class="feature-icon">◎</div>
+
+                <h3>Safety Circle</h3>
+
+                <p>View your trusted people.</p>
+
+            </a>
+
+
+            <a href="timer.html" class="feature">
+
+                <div class="feature-icon">◷</div>
+
+                <h3>Safety Timer</h3>
+
+                <p>Set a safety check-in timer.</p>
+
+            </a>
+
+
+            <a href="fakecall.html" class="feature">
+
+                <div class="feature-icon">☎</div>
+
+                <h3>Fake Call</h3>
+
+                <p>Simulate an incoming call.</p>
+
+            </a>
+
+
+            <a href="location.html" class="feature">
+
+                <div class="feature-icon">⌖</div>
+
+                <h3>Live Location</h3>
+
+                <p>Access and share your location.</p>
+
+            </a>
+
+
+            <a href="emergency-call.html" class="feature">
+
+                <div class="feature-icon">✆</div>
+
+                <h3>Emergency Calling</h3>
+
+                <p>Access emergency calling options.</p>
+
+            </a>
+
+
+            <a href="profile.html" class="feature">
+
+                <div class="feature-icon">♙</div>
+
+                <h3>My Profile</h3>
+
+                <p>Manage your personal information.</p>
+
+            </a>
+
+
+            <a href="emergency-settings.html" class="feature">
+
+                <div class="feature-icon">⚙</div>
+
+                <h3>Emergency Settings</h3>
+
+                <p>Manage emergency preferences.</p>
+
+            </a>
+
+
+            <a href="permissions.html" class="feature">
+
+                <div class="feature-icon">✓</div>
+
+                <h3>Permissions</h3>
+
+                <p>Manage device permissions.</p>
+
+            </a>
+
+
+            <a href="safety-guide.html" class="feature">
+
+                <div class="feature-icon">✧</div>
+
+                <h3>Safety Guide</h3>
+
+                <p>Explore practical safety tips.</p>
+
+            </a>
+
+
+        </div>
+
+
+        <!-- MORE -->
+
+        <h2 class="section-title">More</h2>
+
+        <div class="feature-grid">
+
+
+            <a href="settings.html" class="feature">
+
+                <div class="feature-icon">⚙</div>
+
+                <h3>App Settings</h3>
+
+                <p>Manage your app preferences.</p>
+
+            </a>
+
+
+            <a href="privacy.html" class="feature">
+
+                <div class="feature-icon">♢</div>
+
+                <h3>Privacy & Security</h3>
+
+                <p>Learn how your data is handled.</p>
+
+            </a>
+
+
+            <a href="help.html" class="feature">
+
+                <div class="feature-icon">?</div>
+
+                <h3>Help & Support</h3>
+
+                <p>Find answers to common questions.</p>
+
+            </a>
+
+
+            <a href="about.html" class="feature">
+
+                <div class="feature-icon">☾</div>
+
+                <h3>About Lumé</h3>
+
+                <p>Discover our vision and mission.</p>
+
+            </a>
+
+
+            <a href="onboarding.html" class="feature">
+
+                <div class="feature-icon">♡</div>
+
+                <h3>Introduction</h3>
+
+                <p>Explore the Lumé introduction.</p>
+
+            </a>
+
+
+        </div>
+
+
+        <!-- BOTTOM NAVIGATION -->
+
+        <div class="bottom-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="contacts.html">Contacts</a>
+
+            <a href="sos.html">SOS</a>
+
+            <a href="settings.html">Settings</a>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            Made with care ♡<br>
+
+            Lumé Prototype 1.0<br>
+
+            Emergency features are not yet fully operational.
+
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

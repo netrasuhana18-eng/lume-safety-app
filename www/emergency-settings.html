@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumé - Emergency Settings</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #fffafb;
+            color: #333;
+        }
+
+        .container {
+            max-width: 420px;
+            margin: auto;
+        }
+
+        .back {
+            border: none;
+            background: none;
+            color: #bd7894;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        h1 {
+            color: #bd7894;
+            margin-top: 35px;
+        }
+
+        .subtitle {
+            color: #888;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 18px;
+            margin-top: 20px;
+            box-shadow: 0 3px 15px #f2e6eb;
+        }
+
+        .setting {
+            padding: 17px 0;
+            border-bottom: 1px solid #f5eaf0;
+        }
+
+        .setting:last-child {
+            border-bottom: none;
+        }
+
+        .setting h3 {
+            margin: 0 0 7px;
+            font-size: 15px;
+        }
+
+        .setting p {
+            color: #999;
+            font-size: 12px;
+            line-height: 1.5;
+            margin: 0 0 12px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #efdce5;
+            border-radius: 10px;
+            background: #fffafb;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .toggle {
+            position: relative;
+            width: 48px;
+            height: 27px;
+            flex-shrink: 0;
+        }
+
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            inset: 0;
+            background: #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .slider:before {
+            content: "";
+            position: absolute;
+            height: 19px;
+            width: 19px;
+            left: 4px;
+            bottom: 4px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+
+        .toggle input:checked+.slider {
+            background: #d995b1;
+        }
+
+        .toggle input:checked+.slider:before {
+            transform: translateX(21px);
+        }
+
+        .primary {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background: #d995b1;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .secondary {
+            width: 100%;
+            padding: 13px;
+            margin-top: 12px;
+            background: #f8e5ed;
+            color: #a85f7e;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .note {
+            color: #999;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+        .saved {
+            color: #a85f7e;
+            text-align: center;
+            font-size: 13px;
+            margin-top: 12px;
+            min-height: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <button class="back" onclick="history.back()">← Back</button>
+
+        <h1>Emergency Settings ♡</h1>
+
+        <p class="subtitle">
+            Personalise how your Lumé SOS and safety features
+            behave.
+        </p>
+
+        <div class="card">
+
+            <div class="setting">
+
+                <h3>SOS Countdown</h3>
+
+                <p>
+                    Choose how long Lumé waits before preparing
+                    your emergency message.
+                </p>
+
+                <select id="countdown">
+                    <option value="5">5 seconds</option>
+                    <option value="10">10 seconds</option>
+                    <option value="15">15 seconds</option>
+                    <option value="20">20 seconds</option>
+                    <option value="30">30 seconds</option>
+                </select>
+
+            </div>
+
+            <div class="setting">
+
+                <div class="toggle-row">
+
+                    <div>
+                        <h3>Enable Countdown</h3>
+                        <p>
+                            Turn off to prepare the SOS message
+                            without a countdown.
+                        </p>
+                    </div>
+
+                    <label class="toggle">
+                        <input type="checkbox" id="enableCountdown">
+                        <span class="slider"></span>
+                    </label>
+
+                </div>
+
+            </div>
+
+            <div class="setting">
+
+                <div class="toggle-row">
+
+                    <div>
+                        <h3>Location Access</h3>
+                        <p>
+                            Allow the SOS feature to request your
+                            current location when activated.
+                        </p>
+                    </div>
+
+                    <label class="toggle">
+                        <input type="checkbox" id="location">
+                        <span class="slider"></span>
+                    </label>
+
+                </div>
+
+            </div>
+
+            <div class="setting">
+
+                <div class="toggle-row">
+
+                    <div>
+                        <h3>Fake Call</h3>
+                        <p>
+                            Enable or disable the simulated
+                            incoming call feature.
+                        </p>
+                    </div>
+
+                    <label class="toggle">
+                        <input type="checkbox" id="fakeCall">
+                        <span class="slider"></span>
+                    </label>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button class="primary" onclick="saveSettings()">
+            Save Settings
+        </button>
+
+        <button class="secondary" onclick="resetSettings()">
+            Reset to Default
+        </button>
+
+        <div class="saved" id="savedMessage"></div>
+
+        <p class="note">
+            These settings are saved in this browser.
+            Location access depends on browser permission.
+            Lumé's current prototype does not send emergency
+            messages or track your location automatically.
+        </p>
+
+    </div>
+
+    <script>
+
+        const defaultSettings = {
+            countdown: "10",
+            enableCountdown: true,
+            location: true,
+            fakeCall: true
+        };
+
+        function loadSettings() {
+
+            let settings = {};
+
+            try {
+
+                settings = JSON.parse(
+                    localStorage.getItem("lumeEmergencySettings") || "{}"
+                );
+
+            } catch (error) {
+
+                settings = {};
+
+            }
+
+            const finalSettings = {
+                ...defaultSettings,
+                ...settings
+            };
+
+            document.getElementById("countdown").value =
+                finalSettings.countdown;
+
+            document.getElementById("enableCountdown").checked =
+                finalSettings.enableCountdown;
+
+            document.getElementById("location").checked =
+                finalSettings.location;
+
+            document.getElementById("fakeCall").checked =
+                finalSettings.fakeCall;
+
+        }
+
+        function saveSettings() {
+
+            const settings = {
+
+                countdown: document.getElementById("countdown").value,
+
+                enableCountdown:
+                    document.getElementById("enableCountdown").checked,
+
+                location:
+                    document.getElementById("location").checked,
+
+                fakeCall:
+                    document.getElementById("fakeCall").checked
+
+            };
+
+            localStorage.setItem(
+                "lumeEmergencySettings",
+                JSON.stringify(settings)
+            );
+
+            document.getElementById("savedMessage").textContent =
+                "Settings saved successfully ♡";
+
+        }
+
+        function resetSettings() {
+
+            const confirmReset = confirm(
+                "Reset all emergency settings to default?"
+            );
+
+            if (!confirmReset) return;
+
+            localStorage.setItem(
+                "lumeEmergencySettings",
+                JSON.stringify(defaultSettings)
+            );
+
+            loadSettings();
+
+            document.getElementById("savedMessage").textContent =
+                "Settings restored to default ♡";
+
+        }
+
+        loadSettings();
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumé - Emergency SOS</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #fff7f8;
+            color: #382d32;
+            display: flex;
+            justify-content: center;
+            padding: 22px 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 430px;
+            text-align: center;
+        }
+
+        .back {
+            display: block;
+            text-align: left;
+            color: #a64f69;
+            text-decoration: none;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #a64f69;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #806d74;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .sos-circle {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            background: #d94b68;
+            color: white;
+            border: 9px solid #f5cbd4;
+            font-size: 30px;
+            font-weight: bold;
+            margin: 30px auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px #d94b6830;
+        }
+
+        #countdown {
+            font-size: 46px;
+            font-weight: bold;
+            color: #d94b68;
+            margin: 12px 0;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 18px;
+            box-shadow: 0 4px 18px #0000000b;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin: 15px 0 8px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ead5dc;
+            border-radius: 10px;
+            font-size: 15px;
+            background: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 13px;
+        }
+
+        .start {
+            background: #d94b68;
+            color: white;
+        }
+
+        .cancel {
+            background: #f1e4e8;
+            color: #754454;
+        }
+
+        .send {
+            background: #a64f69;
+            color: white;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #status {
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 12px;
+            background: #fff0f3;
+            color: #80505e;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        #locationLink {
+            display: block;
+            margin-top: 12px;
+            color: #a64f69;
+            word-break: break-all;
+        }
+
+        .note {
+            font-size: 12px;
+            color: #897b80;
+            line-height: 1.5;
+            margin-top: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href="index.html" class="back">← Back to Lumé</a>
+
+        <h1>Emergency SOS</h1>
+
+        <p class="subtitle">
+            Your safety matters. Start an emergency countdown
+            to prepare an alert for your trusted contact.
+        </p>
+
+        <div class="sos-circle">SOS</div>
+
+        <div id="countdown">10</div>
+
+        <p class="subtitle" id="countdownText">
+            Ready when you are.
+        </p>
+
+        <div class="card">
+
+            <label for="contactSelect">Choose a trusted contact</label>
+
+            <select id="contactSelect">
+                <option value="">Enter a number manually</option>
+            </select>
+
+            <label for="phone">Contact phone number</label>
+
+            <input type="tel" id="phone" placeholder="Enter phone number with country code">
+
+            <button class="start" id="startButton" onclick="startSOS()">
+                START EMERGENCY SOS
+            </button>
+
+            <button class="cancel" id="cancelButton" onclick="cancelSOS()" disabled>
+                CANCEL SOS
+            </button>
+
+            <button class="send" id="sendButton" onclick="prepareSMS()" disabled>
+                OPEN EMERGENCY MESSAGE
+            </button>
+
+            <div id="status">
+                Your emergency message has not been sent.
+            </div>
+
+            <a id="locationLink" href="#" target="_blank" style="display:none">
+                View my location
+            </a>
+
+        </div>
+
+        <p class="note">
+            Lumé will prepare an SMS using your location when available.
+            Your phone's messaging app will open, and you must tap
+            Send yourself. This feature does not contact emergency
+            services automatically.
+        </p>
+
+    </div>
+
+    <script>
+        let timer = null;
+        let seconds = 10;
+        let currentLocation = "";
+        let countdownFinished = false;
+
+        const countdownDisplay =
+            document.getElementById("countdown");
+
+        const countdownText =
+            document.getElementById("countdownText");
+
+        const statusBox =
+            document.getElementById("status");
+
+        const phoneInput =
+            document.getElementById("phone");
+
+        const contactSelect =
+            document.getElementById("contactSelect");
+
+        const sendButton =
+            document.getElementById("sendButton");
+
+        function loadContacts() {
+            let found = [];
+
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+
+                try {
+                    const data = JSON.parse(localStorage.getItem(key));
+
+                    if (Array.isArray(data)) {
+                        data.forEach(contact => {
+                            if (!contact || typeof contact !== "object") return;
+
+                            const phone =
+                                contact.phone ||
+                                contact.number ||
+                                contact.mobile ||
+                                contact.phoneNumber ||
+                                contact.contactNumber;
+
+                            const name =
+                                contact.name ||
+                                contact.fullName ||
+                                "Trusted Contact";
+
+                            if (phone) {
+                                found.push({
+                                    name: name,
+                                    phone: String(phone)
+                                });
+                            }
+                        });
+                    }
+                } catch (error) {
+                    // Ignore unrelated saved data.
+                }
+            }
+
+            const unique = [];
+            const seen = new Set();
+
+            found.forEach(contact => {
+                if (!seen.has(contact.phone)) {
+                    seen.add(contact.phone);
+                    unique.push(contact);
+                }
+            });
+
+            unique.forEach(contact => {
+                const option = document.createElement("option");
+                option.value = contact.phone;
+                option.textContent =
+                    contact.name + " - " + contact.phone;
+
+                contactSelect.appendChild(option);
+            });
+        }
+
+        contactSelect.addEventListener("change", function () {
+            if (this.value) {
+                phoneInput.value = this.value;
+            }
+        });
+
+        loadContacts();
+
+        function startSOS() {
+            const phone = phoneInput.value.trim();
+
+            if (!phone) {
+                statusBox.textContent =
+                    "Please select a trusted contact or enter their phone number first.";
+
+                phoneInput.focus();
+                return;
+            }
+
+            if (timer !== null) return;
+
+            seconds = 10;
+            currentLocation = "";
+            countdownFinished = false;
+
+            countdownDisplay.textContent = seconds;
+
+            countdownText.textContent =
+                "SOS countdown started. Cancel if this is accidental.";
+
+            statusBox.textContent =
+                "Countdown running. Getting ready to retrieve your location.";
+
+            document.getElementById("startButton").disabled = true;
+            document.getElementById("cancelButton").disabled = false;
+
+            sendButton.disabled = true;
+
+            timer = setInterval(function () {
+                seconds--;
+
+                countdownDisplay.textContent = seconds;
+
+                if (seconds <= 0) {
+                    clearInterval(timer);
+                    timer = null;
+                    finishCountdown();
+                }
+            }, 1000);
+        }
+
+        function cancelSOS() {
+            if (timer !== null) {
+                clearInterval(timer);
+                timer = null;
+            }
+
+            seconds = 10;
+            countdownDisplay.textContent = "10";
+
+            countdownText.textContent = "SOS cancelled.";
+
+            statusBox.textContent =
+                "Countdown cancelled. No emergency message was sent.";
+
+            document.getElementById("startButton").disabled = false;
+            document.getElementById("cancelButton").disabled = true;
+
+            sendButton.disabled = true;
+            countdownFinished = false;
+        }
+
+        function finishCountdown() {
+            countdownFinished = true;
+
+            countdownText.textContent =
+                "Countdown finished. Retrieving your location...";
+
+            statusBox.textContent =
+                "Trying to retrieve your current GPS location.";
+
+            if (!navigator.geolocation) {
+                locationFailed();
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                function (position) {
+                    const latitude = position.coords.latitude;
+                    const longitude = position.coords.longitude;
+
+                    currentLocation =
+                        "https://www.google.com/maps?q=" +
+                        latitude + "," + longitude;
+
+                    const link =
+                        document.getElementById("locationLink");
+
+                    link.href = currentLocation;
+                    link.style.display = "block";
+                    link.textContent = "View my current location";
+
+                    locationReady();
+                },
+
+                function (error) {
+                    locationFailed();
+                },
+
+                {
+                    enableHighAccuracy: true,
+                    timeout: 15000,
+                    maximumAge: 0
+                }
+            );
+        }
+
+        function locationReady() {
+            countdownText.textContent =
+                "SOS message is ready.";
+
+            statusBox.textContent =
+                "Location retrieved. You can now open the emergency SMS.";
+
+            sendButton.disabled = false;
+
+            document.getElementById("cancelButton").disabled = true;
+            document.getElementById("startButton").disabled = false;
+        }
+
+        function locationFailed() {
+            countdownText.textContent =
+                "Could not retrieve your location.";
+
+            statusBox.textContent =
+                "You can still prepare an emergency SMS, but it will not contain your GPS location.";
+
+            sendButton.disabled = false;
+
+            document.getElementById("cancelButton").disabled = true;
+            document.getElementById("startButton").disabled = false;
+        }
+
+        function prepareSMS() {
+            if (!countdownFinished) {
+                statusBox.textContent =
+                    "Please complete the SOS countdown first.";
+
+                return;
+            }
+
+            const phone = phoneInput.value.trim();
+
+            if (!phone) {
+                statusBox.textContent =
+                    "Please enter a contact number.";
+
+                return;
+            }
+
+            let message =
+                "EMERGENCY ALERT from Lumé! I may be in danger. Please contact me and check on my safety.";
+
+            if (currentLocation) {
+                message +=
+                    "\nMy current location: " + currentLocation;
+            } else {
+                message +=
+                    "\nMy GPS location could not be retrieved.";
+            }
+
+            const smsURL =
+                "sms:" + phone + "?body=" +
+                encodeURIComponent(message);
+
+            statusBox.textContent =
+                "Opening your messaging app. Check the recipient and message, then tap Send.";
+
+            window.location.href = smsURL;
+        }
+    </script>
+
+</body>
+
+</html>

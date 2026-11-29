@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumé - Settings</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #fffafb;
+            color: #333
+        }
+
+        .container {
+            max-width: 420px;
+            margin: auto
+        }
+
+        .back {
+            border: 0;
+            background: none;
+            color: #bd7894;
+            font-size: 16px
+        }
+
+        h1 {
+            color: #bd7894;
+            margin-top: 35px
+        }
+
+        .subtitle {
+            color: #888;
+            line-height: 1.5
+        }
+
+        .card {
+            background: white;
+            padding: 18px;
+            border-radius: 17px;
+            margin-top: 16px;
+            box-shadow: 0 3px 15px #f2e6eb
+        }
+
+        a {
+            display: block;
+            text-decoration: none;
+            color: #444;
+            padding: 15px 5px;
+            border-bottom: 1px solid #f5eaf0
+        }
+
+        a:last-child {
+            border: 0
+        }
+
+        .icon {
+            margin-right: 12px;
+            color: #bd7894;
+            font-size: 20px
+        }
+
+        .note {
+            font-size: 12px;
+            color: #999;
+            line-height: 1.6;
+            margin-top: 22px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <button class="back" onclick="history.back()">← Back</button>
+        <h1>Settings ♡</h1>
+        <p class="subtitle">Make Lumé work the way you want.</p>
+
+        <div class="card">
+            <a href="profile.html"><span class="icon">♡</span>My Profile</a>
+            <a href="emergency-settings.html"><span class="icon">⚙</span>Emergency Settings</a>
+            <a href="permissions.html"><span class="icon">🔐</span>App Permissions</a>
+            <a href="contacts.html"><span class="icon">👥</span>Trusted Contacts</a>
+            <a href="privacy.html"><span class="icon">🔒</span>Privacy Policy</a>
+            <a href="help.html"><span class="icon">❔</span>Help and Support</a>
+            <a href="about.html"><span class="icon">☾</span>About Lumé</a>
+        </div>
+
+        <p class="note">Your settings and profile information are currently stored in this browser.</p>
+    </div>
+</body>
+
+</html>

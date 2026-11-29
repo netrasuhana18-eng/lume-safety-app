@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Lumé</string>
+    <string name="title_activity_main">Lumé</string>
+    <string name="package_name">com.lume.safety</string>
+    <string name="custom_url_scheme">com.lume.safety</string>
+</resources>

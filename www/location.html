@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumé - My Location</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #fffafb;
+            color: #333;
+        }
+
+        .container {
+            max-width: 420px;
+            margin: auto;
+        }
+
+        .back {
+            border: none;
+            background: none;
+            color: #bd7894;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        h1 {
+            color: #bd7894;
+            margin-top: 35px;
+        }
+
+        .subtitle {
+            color: #888;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 18px;
+            margin-top: 22px;
+            box-shadow: 0 3px 15px #f2e6eb;
+        }
+
+        .location-icon {
+            font-size: 45px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .status {
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 15px 0;
+        }
+
+        .coordinates {
+            background: #fff4f8;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+            display: none;
+        }
+
+        .primary {
+            width: 100%;
+            padding: 15px;
+            margin-top: 15px;
+            background: #d995b1;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .secondary {
+            width: 100%;
+            padding: 14px;
+            margin-top: 12px;
+            background: #f8e5ed;
+            color: #a85f7e;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            cursor: pointer;
+            display: none;
+        }
+
+        .note {
+            color: #999;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <button class="back" onclick="history.back()">← Back</button>
+
+        <h1>My Location ♡</h1>
+
+        <p class="subtitle">
+            Find your current location and share it with
+            someone you trust.
+        </p>
+
+        <div class="card">
+
+            <div class="location-icon">📍</div>
+
+            <h3 style="text-align:center;">Your Current Location</h3>
+
+            <p class="status" id="status">
+                Tap the button below to find your location.
+            </p>
+
+            <div class="coordinates" id="coordinates">
+                <strong>Latitude:</strong>
+                <span id="latitude"></span>
+                <br>
+
+                <strong>Longitude:</strong>
+                <span id="longitude"></span>
+            </div>
+
+            <button class="primary" id="getLocation" onclick="getMyLocation()">
+                Get My Location
+            </button>
+
+            <button class="secondary" id="mapButton" onclick="openMaps()">
+                Open in Google Maps
+            </button>
+
+            <button class="secondary" id="shareButton" onclick="shareLocation()">
+                Share My Location
+            </button>
+
+            <button class="secondary" id="copyButton" onclick="copyLocation()">
+                Copy Location Link
+            </button>
+
+        </div>
+
+        <p class="note">
+            Your location is requested only when you tap
+            Get My Location. Lumé does not continuously track
+            your location. Sharing opens your device's sharing
+            options; you choose who receives the link.
+            Location access generally requires HTTPS or localhost.
+        </p>
+
+    </div>
+
+    <script>
+
+        let currentLatitude = null;
+        let currentLongitude = null;
+        let locationLink = "";
+
+        function getMyLocation() {
+
+            const status = document.getElementById("status");
+            const button = document.getElementById("getLocation");
+
+            if (!navigator.geolocation) {
+
+                status.textContent =
+                    "Your browser does not support location services.";
+
+                return;
+            }
+
+            status.textContent = "Finding your location...";
+
+            button.disabled = true;
+            button.textContent = "Finding Location...";
+
+            navigator.geolocation.getCurrentPosition(
+
+                function (position) {
+
+                    currentLatitude = position.coords.latitude;
+                    currentLongitude = position.coords.longitude;
+
+                    locationLink =
+                        "https://www.google.com/maps?q=" +
+                        currentLatitude + "," + currentLongitude;
+
+                    document.getElementById("latitude").textContent =
+                        currentLatitude.toFixed(6);
+
+                    document.getElementById("longitude").textContent =
+                        currentLongitude.toFixed(6);
+
+                    document.getElementById("coordinates").style.display =
+                        "block";
+
+                    document.getElementById("mapButton").style.display =
+                        "block";
+
+                    document.getElementById("shareButton").style.display =
+                        "block";
+
+                    document.getElementById("copyButton").style.display =
+                        "block";
+
+                    status.textContent =
+                        "Your location was found successfully ♡";
+
+                    button.disabled = false;
+                    button.textContent = "Refresh My Location";
+
+                },
+
+                function (error) {
+
+                    let message = "";
+
+                    switch (error.code) {
+
+                        case error.PERMISSION_DENIED:
+                            message =
+                                "Location permission was denied. Allow location access in your browser settings and try again.";
+                            break;
+
+                        case error.POSITION_UNAVAILABLE:
+                            message =
+                                "Your location is currently unavailable. Check your GPS and try again.";
+                            break;
+
+                        case error.TIMEOUT:
+                            message =
+                                "Location request timed out. Please try again.";
+                            break;
+
+                        default:
+                            message =
+                                "Something went wrong while finding your location.";
+                    }
+
+                    status.textContent = message;
+
+                    button.disabled = false;
+                    button.textContent = "Try Again";
+
+                },
+
+                {
+                    enableHighAccuracy: true,
+                    timeout: 15000,
+                    maximumAge: 0
+                }
+
+            );
+
+        }
+
+        function openMaps() {
+
+            if (!locationLink) return;
+
+            window.open(locationLink, "_blank");
+
+        }
+
+        async function shareLocation() {
+
+            if (!locationLink) return;
+
+            const shareData = {
+                title: "My Location - Lumé",
+                text: "Here is my current location:",
+                url: locationLink
+            };
+
+            try {
+
+                if (navigator.share) {
+
+                    await navigator.share(shareData);
+
+                } else {
+
+                    await copyLocation();
+
+                    alert(
+                        "Your location link has been copied. You can paste it into a message."
+                    );
+
+                }
+
+            } catch (error) {
+
+                if (error.name !== "AbortError") {
+
+                    alert("Unable to share your location right now.");
+
+                }
+
+            }
+
+        }
+
+        async function copyLocation() {
+
+            if (!locationLink) return;
+
+            try {
+
+                await navigator.clipboard.writeText(locationLink);
+
+                alert("Location link copied successfully ♡");
+
+            } catch (error) {
+
+                alert(
+                    "Unable to copy automatically. Open Google Maps and copy the link."
+                );
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
